@@ -1011,6 +1011,7 @@ dependencies = [
 [[package]]
 name = "gitlab-runner"
 version = "0.5.0-dev"
+source = "git+https://github.com/nuclearcat/gitlab-runner-rs.git?rev=c8e2f652b0d0d177924344064a23a28f511a6bcd#c8e2f652b0d0d177924344064a23a28f511a6bcd"
 dependencies = [
  "async-trait",
  "bytes",
