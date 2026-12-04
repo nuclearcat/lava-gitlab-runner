@@ -1010,9 +1010,7 @@ dependencies = [
 
 [[package]]
 name = "gitlab-runner"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75750dcdc958a7a956baab7815044485778f17315179ebdf746b87bc0c3c319c"
+version = "0.5.0-dev"
 dependencies = [
  "async-trait",
  "bytes",

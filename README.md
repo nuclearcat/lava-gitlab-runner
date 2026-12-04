@@ -99,8 +99,7 @@ from the dependencies. The job file should be a json file containing a
 dictionary with a "jobids" field which holds an array of ids, e.g.
 `{"jobids": [ 1, 2, 3, 4]}`. As multiple lava jobs can be monitored, the job
 outputs will not be directly logged to the gitlab job log output, only the job
-states are logged. The job will fail if one of the lava jobs finishes with an
-incomplete state.
+states are logged. A failed JUnit result or an unsuccessful job health fails the GitLab job.
 
 ## Failure summary
 
@@ -123,6 +122,23 @@ read them all; the summary then says it may be incomplete and can lack the
 LAVA error or some of the failed test cases. The test results are not read for
 a job that was cancelled, or once the GitLab job is cancelled. The link to the
 job is always shown.
+
+## GitLab failure codes
+
+| Exit code | GitLab failure reason | Cause |
+| --- | --- | --- |
+| 1 | `script_failure` | Failed JUnit result, failed test case, or LAVA error type `Test` |
+| 2 | `script_failure` | Invalid runner command, job configuration, missing input file, or LAVA error type `Job` |
+| 3 | Omitted | LAVA error type `Infrastructure` with complete diagnostics |
+| 4 | `runner_system_failure` | Runner setup or connectivity failure, failed artifact or JUnit retrieval, or HTTP 5xx on submission |
+| Omitted | Omitted | Canceled LAVA job, unclassified result, or indeterminate submission reply |
+
+LAVA sometimes reports a download failure as `Job`. It keeps code 2. For mixed
+IDs, a test failure takes precedence, followed by invalid input and unknown
+failures. Codes 3 and 4 together yield code 3.
+
+On `submit`, `retry: {max: 1, exit_codes: [3, 4]}` retries the whole script
+and can schedule a fresh LAVA job. Retrying `monitor-file` reads the same IDs.
 
 ## Runner artifacts
 
